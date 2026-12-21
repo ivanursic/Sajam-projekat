@@ -43,8 +43,9 @@ namespace GUI
             BooksDAO booksDAO = new BooksDAO();
             AuthorsDAO authorsDAO = new AuthorsDAO();
             PublishersDAO publishersDAO = new PublishersDAO();
+            PurchasesDAO purchasesDAO = new PurchasesDAO();
 
-            visitorsController = new VisitorsController(visitorsDAO, addressesDAO);
+            visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
             booksController = new BooksController(booksDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
@@ -162,7 +163,11 @@ namespace GUI
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
-            ShowNotImplemented();
+            // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
+            if (Tab.SelectedIndex == 0)
+                DeleteVisitor();
+            else
+                ShowNotImplemented();
         }
 
         private void About_Click(object sender, RoutedEventArgs e)
@@ -203,6 +208,28 @@ namespace GUI
             EditVisitor editVisitor = new EditVisitor(visitorsController, visitor);
             editVisitor.Owner = this;
             editVisitor.ShowDialog();
+        }
+
+        // #brisanje_posetioca
+        // Dijalog za potvrdu po uzoru na vežbe 8 (Dijalozi)
+        private void DeleteVisitor()
+        {
+            if (SelectedVisitor == null)
+            {
+                MessageBox.Show("Izaberite posetioca kog želite da obrišete.", "Brisanje posetioca", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show("Da li ste sigurni da želite da obrišete posetioca?", "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes) return;
+
+            if (visitorsController.IsInUse(SelectedVisitor.Id))
+            {
+                MessageBox.Show("Posetilac ne može da se obriše jer ima kupljene knjige ili knjige na listi želja.", "Brisanje posetioca", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            visitorsController.Delete(SelectedVisitor.Id);
         }
 
         // Privremena poruka za stavke koje se dodaju u narednim koracima

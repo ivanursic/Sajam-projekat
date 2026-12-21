@@ -9,11 +9,15 @@ public class VisitorsController
 {
     private readonly VisitorsDAO _visitors;
     private readonly AddressesDAO _addresses;
+    private readonly BooksDAO _books;
+    private readonly PurchasesDAO _purchases;
 
-    public VisitorsController(VisitorsDAO visitors, AddressesDAO addresses)
+    public VisitorsController(VisitorsDAO visitors, AddressesDAO addresses, BooksDAO books, PurchasesDAO purchases)
     {
         _visitors = visitors;
         _addresses = addresses;
+        _books = books;
+        _purchases = purchases;
     }
 
     public List<Visitor> GetAllVisitors()
@@ -49,6 +53,21 @@ public class VisitorsController
 
         visitor.AddressId = _addresses.GetOrAddAddress(address).Id;
         _visitors.UpdateVisitor(visitor);
+    }
+
+    // Posetilac se ne sme obrisati ako ga neka kupovina ili knjiga i dalje koristi
+    // (isto pravilo kao u VisitorConsoleView)
+    public bool IsInUse(int visitorId)
+    {
+        return _purchases.GetAllPurchases().Any(p => p.VisitorId == visitorId) ||
+               _books.GetAllBooks().Any(b =>
+                   b.PurchasedByVisitorIds.Contains(visitorId) ||
+                   b.WishlistedByVisitorIds.Contains(visitorId));
+    }
+
+    public void Delete(int visitorId)
+    {
+        _visitors.RemoveVisitor(visitorId);
     }
 
     public void Save()
