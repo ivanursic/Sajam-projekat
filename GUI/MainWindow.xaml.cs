@@ -159,6 +159,8 @@ namespace GUI
             // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
             if (Tab.SelectedIndex == 0)
                 OpenEditVisitor();
+            else if (Tab.SelectedIndex == 2)
+                OpenEditBook();
             else
                 ShowNotImplemented();
         }
@@ -246,6 +248,23 @@ namespace GUI
             AddBook addBook = new AddBook(booksController);
             addBook.Owner = this;
             addBook.ShowDialog();
+        }
+
+        // #izmena_knjige
+        private void OpenEditBook()
+        {
+            if (SelectedBook == null)
+            {
+                MessageBox.Show("Izaberite knjigu koju želite da izmenite.", "Izmena knjige", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Book? book = booksController.GetBookById(SelectedBook.Id);
+            if (book == null) return;
+
+            EditBook editBook = new EditBook(booksController, book);
+            editBook.Owner = this;
+            editBook.ShowDialog();
         }
 
         // Privremena poruka za stavke koje se dodaju u narednim koracima

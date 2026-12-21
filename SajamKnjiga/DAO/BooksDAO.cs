@@ -68,7 +68,7 @@ public class BooksDAO
         _storage.Save(_books);
     }
 
-    private Book? GetBookById(int id)
+    public Book? GetBookById(int id)
     {
         return _books.FirstOrDefault(b => b.Id == id);
     }

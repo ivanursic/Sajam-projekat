@@ -23,6 +23,11 @@ public class BooksController
         return _books.GetAllBooks();
     }
 
+    public Book? GetBookById(int id)
+    {
+        return _books.GetBookById(id);
+    }
+
     public List<Author> GetAllAuthors()
     {
         return _authors.GetAllAuthors();
@@ -36,6 +41,20 @@ public class BooksController
     public void Add(Book book)
     {
         _books.AddBook(book);
+        SynchronizeBookReferences(book);
+    }
+
+    public void Update(Book book)
+    {
+        Book? oldBook = _books.GetBookById(book.Id);
+        if (oldBook == null) return;
+
+        // Ovi podaci se ne menjaju u formi, pa se prenose iz stare knjige
+        book.AuthorIds = oldBook.AuthorIds;
+        book.PurchasedByVisitorIds = oldBook.PurchasedByVisitorIds;
+        book.WishlistedByVisitorIds = oldBook.WishlistedByVisitorIds;
+
+        _books.UpdateBook(book);
         SynchronizeBookReferences(book);
     }
 
