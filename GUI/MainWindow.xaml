@@ -85,8 +85,26 @@
         </Menu>
 
         <!-- #toolbar -->
-        <ToolBar DockPanel.Dock="Top" MinHeight="30">
-        </ToolBar>
+        <!-- ToolBar po uzoru na vežbe 6 (ObserverExampleGUI) -->
+        <DockPanel DockPanel.Dock="Top">
+            <ToolBar DockPanel.Dock="Right" ToolBarTray.IsLocked="True" MinHeight="32">
+                <TextBox x:Name="SearchTextBox" Width="180" VerticalContentAlignment="Center" ToolTip="Unesite tekst za pretragu"/>
+                <Button Click="Search_Click" ToolTip="Pretraži (Ctrl + F)" Padding="6 3">
+                    <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE721;"/>
+                </Button>
+            </ToolBar>
+            <ToolBar ToolBarTray.IsLocked="True" MinHeight="32">
+                <Button Click="New_Click" ToolTip="Dodaj (Ctrl + N)" Padding="6 3">
+                    <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE710;"/>
+                </Button>
+                <Button Click="Edit_Click" ToolTip="Izmeni (Ctrl + E)" Padding="6 3">
+                    <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE70F;"/>
+                </Button>
+                <Button Click="Delete_Click" ToolTip="Obriši (Ctrl + D)" Padding="6 3">
+                    <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE74D;"/>
+                </Button>
+            </ToolBar>
+        </DockPanel>
 
         <!-- #status_bar -->
         <StatusBar DockPanel.Dock="Bottom" Height="30" Background="LightGray">

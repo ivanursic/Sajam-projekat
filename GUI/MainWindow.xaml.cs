@@ -267,6 +267,13 @@ namespace GUI
             editBook.ShowDialog();
         }
 
+        // #toolbar
+        // Pretraga se dodaje uz #pretraga_posetilaca, #pretraga_autora i #pretraga_knjiga
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            ShowNotImplemented();
+        }
+
         // Privremena poruka za stavke koje se dodaju u narednim koracima
         private void ShowNotImplemented()
         {
@@ -295,6 +302,8 @@ namespace GUI
                 Delete_Click(sender, e);
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.H))
                 About_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.F))
+                Search_Click(sender, e);
         }
     }
 }
