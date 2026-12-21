@@ -100,6 +100,20 @@
 
         <TabControl x:Name="Tab" Margin="10" SelectionChanged="Tab_SelectionChanged">
             <TabItem Header="Posetioci">
+                <!-- #prikaz_posetilaca -->
+                <DataGrid x:Name="VisitorsDataGrid"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding Visitors, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedVisitor, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Width="*" Binding="{Binding MembershipCardNumber}"/>
+                        <DataGridTextColumn Header="Ime" Width="*" Binding="{Binding FirstName}"/>
+                        <DataGridTextColumn Header="Prezime" Width="*" Binding="{Binding LastName}"/>
+                        <DataGridTextColumn Header="Adresa" Width="2*" Binding="{Binding Address, Mode=OneWay}"/>
+                        <DataGridTextColumn Header="Status" Width="*" Binding="{Binding Status}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem Header="Autori">
             </TabItem>

@@ -1,4 +1,5 @@
-using SajamKnjiga.Model;
+﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,10 +9,14 @@ public class VisitorsDAO
     private readonly List<Visitor> _visitors;
     private readonly Storage<Visitor> _storage;
 
+    // Observer po uzoru na VehiclesDAO sa vežbi 8 (ValidationExample)
+    public Subject VisitorSubject { get; }
+
     public VisitorsDAO()
     {
         _storage = new Storage<Visitor>("visitors.txt");
         _visitors = _storage.Load();
+        VisitorSubject = new Subject();
     }
 
     private int GenerateId()
@@ -25,6 +30,7 @@ public class VisitorsDAO
         visitor.Id = GenerateId();
         _visitors.Add(visitor);
         _storage.Save(_visitors);
+        VisitorSubject.NotifyObservers();
         return visitor;
     }
 
@@ -47,6 +53,7 @@ public class VisitorsDAO
         oldVisitor.WishlistBookIds = new List<int>(visitor.WishlistBookIds);
 
         _storage.Save(_visitors);
+        VisitorSubject.NotifyObservers();
         return oldVisitor;
     }
 
@@ -57,10 +64,16 @@ public class VisitorsDAO
 
         _visitors.Remove(visitor);
         _storage.Save(_visitors);
+        VisitorSubject.NotifyObservers();
         return visitor;
     }
 
-    private Visitor? GetVisitorById(int id)
+    public void Save()
+    {
+        _storage.Save(_visitors);
+    }
+
+    public Visitor? GetVisitorById(int id)
     {
         return _visitors.Find(v => v.Id == id);
     }

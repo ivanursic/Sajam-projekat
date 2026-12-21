@@ -49,7 +49,12 @@ public class AddressesDAO
         _storage.Save(_addresses);
     }
 
-    private Address? GetAddressById(int id)
+    public void Save()
+    {
+        _storage.Save(_addresses);
+    }
+
+    public Address? GetAddressById(int id)
     {
         return _addresses.FirstOrDefault(a => a.Id == id);
     }

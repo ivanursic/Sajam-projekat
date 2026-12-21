@@ -19,9 +19,13 @@ namespace GUI
     /// </summary>
     public partial class MainWindow : Window, IObserver
     {
+        public ObservableCollection<VisitorDTO> Visitors { get; set; }
+        public VisitorDTO? SelectedVisitor { get; set; }
+
         public ObservableCollection<BookDTO> Books { get; set; }
         public BookDTO? SelectedBook { get; set; }
 
+        private readonly VisitorsController visitorsController;
         private readonly BooksController booksController;
         private readonly PublishersController publishersController;
 
@@ -31,14 +35,20 @@ namespace GUI
             SetWindowSize();
             StartClock();
 
+            Visitors = new ObservableCollection<VisitorDTO>();
             Books = new ObservableCollection<BookDTO>();
 
+            VisitorsDAO visitorsDAO = new VisitorsDAO();
+            AddressesDAO addressesDAO = new AddressesDAO();
             BooksDAO booksDAO = new BooksDAO();
             AuthorsDAO authorsDAO = new AuthorsDAO();
             PublishersDAO publishersDAO = new PublishersDAO();
 
+            visitorsController = new VisitorsController(visitorsDAO, addressesDAO);
             booksController = new BooksController(booksDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
+
+            visitorsController.Subscribe(this);
             booksController.Subscribe(this);
 
             DataContext = this;
@@ -47,6 +57,10 @@ namespace GUI
 
         public void Update()
         {
+            Visitors.Clear();
+            foreach (Visitor visitor in visitorsController.GetAllVisitors())
+                Visitors.Add(new VisitorDTO(visitor, visitorsController.GetAddress(visitor)));
+
             Books.Clear();
             foreach (Book book in booksController.GetAllBooks()) Books.Add(new BookDTO(book));
         }
@@ -98,6 +112,7 @@ namespace GUI
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
+            visitorsController.Save();
             booksController.Save();
             publishersController.Save();
             MessageBox.Show("Stanje aplikacije je sačuvano.", "Save", MessageBoxButton.OK, MessageBoxImage.Information);
