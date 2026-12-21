@@ -90,9 +90,15 @@
 
         <!-- #status_bar -->
         <StatusBar DockPanel.Dock="Bottom" Height="30" Background="LightGray">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusBarTab" Margin="10 0 0 0"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="StatusBarTime" Margin="0 0 10 0"/>
+            </StatusBarItem>
         </StatusBar>
 
-        <TabControl x:Name="Tab" Margin="10">
+        <TabControl x:Name="Tab" Margin="10" SelectionChanged="Tab_SelectionChanged">
             <TabItem Header="Posetioci">
             </TabItem>
             <TabItem Header="Autori">

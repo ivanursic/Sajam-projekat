@@ -1,6 +1,9 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using GUI.DTO;
 using GUI.View;
 using SajamKnjiga.Controller;
@@ -26,6 +29,7 @@ namespace GUI
         {
             InitializeComponent();
             SetWindowSize();
+            StartClock();
 
             Books = new ObservableCollection<BookDTO>();
 
@@ -53,6 +57,36 @@ namespace GUI
         {
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
+        }
+
+        // #status_bar
+        // Tajmer svake sekunde osvežava datum i vreme u statusnoj traci.
+        // Referenca: https://learn.microsoft.com/en-us/dotnet/api/system.windows.threading.dispatchertimer
+        private void StartClock()
+        {
+            ShowCurrentTime();
+
+            DispatcherTimer timer = new DispatcherTimer();
+            timer.Interval = TimeSpan.FromSeconds(1);
+            timer.Tick += Timer_Tick;
+            timer.Start();
+        }
+
+        private void Timer_Tick(object? sender, EventArgs e)
+        {
+            ShowCurrentTime();
+        }
+
+        private void ShowCurrentTime()
+        {
+            StatusBarTime.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+        }
+
+        // Kad se promeni tab, u statusnoj traci se ispisuje njegov naziv
+        private void Tab_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (Tab.SelectedItem is TabItem selectedTab)
+                StatusBarTab.Text = "Sajam knjiga - " + selectedTab.Header;
         }
 
         // #menu_bar
