@@ -46,7 +46,7 @@ namespace GUI
             PurchasesDAO purchasesDAO = new PurchasesDAO();
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
-            booksController = new BooksController(booksDAO);
+            booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
             visitorsController.Subscribe(this);
@@ -111,6 +111,8 @@ namespace GUI
             // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
             if (Tab.SelectedIndex == 0)
                 OpenAddVisitor();
+            else if (Tab.SelectedIndex == 2)
+                OpenAddBook();
             else
                 ShowNotImplemented();
         }
@@ -230,6 +232,20 @@ namespace GUI
             }
 
             visitorsController.Delete(SelectedVisitor.Id);
+        }
+
+        // #dodavanje_knjige
+        private void OpenAddBook()
+        {
+            if (booksController.GetAllAuthors().Count == 0 || booksController.GetAllPublishers().Count == 0)
+            {
+                MessageBox.Show("Pre dodavanja knjige mora da postoji bar jedan autor i jedan izdavač.", "Dodavanje knjige", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            AddBook addBook = new AddBook(booksController);
+            addBook.Owner = this;
+            addBook.ShowDialog();
         }
 
         // Privremena poruka za stavke koje se dodaju u narednim koracima

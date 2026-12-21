@@ -8,15 +8,75 @@ namespace SajamKnjiga.Controller;
 public class BooksController
 {
     private readonly BooksDAO _books;
+    private readonly AuthorsDAO _authors;
+    private readonly PublishersDAO _publishers;
 
-    public BooksController(BooksDAO books)
+    public BooksController(BooksDAO books, AuthorsDAO authors, PublishersDAO publishers)
     {
         _books = books;
+        _authors = authors;
+        _publishers = publishers;
     }
 
     public List<Book> GetAllBooks()
     {
         return _books.GetAllBooks();
+    }
+
+    public List<Author> GetAllAuthors()
+    {
+        return _authors.GetAllAuthors();
+    }
+
+    public List<Publisher> GetAllPublishers()
+    {
+        return _publishers.GetAllPublishers();
+    }
+
+    public void Add(Book book)
+    {
+        _books.AddBook(book);
+        SynchronizeBookReferences(book);
+    }
+
+    // Autor i izdavač takođe čuvaju listu svojih knjiga, pa se i te liste ažuriraju
+    // (isto kao u BookConsoleView)
+    private void SynchronizeBookReferences(Book book)
+    {
+        foreach (Author author in _authors.GetAllAuthors())
+        {
+            if (book.AuthorIds.Contains(author.Id))
+            {
+                if (!author.BookIds.Contains(book.Id)) author.BookIds.Add(book.Id);
+            }
+            else
+            {
+                author.BookIds.Remove(book.Id);
+            }
+
+            _authors.UpdateAuthor(author);
+        }
+
+        foreach (Publisher publisher in _publishers.GetAllPublishers())
+        {
+            if (publisher.Id == book.PublisherId)
+            {
+                if (!publisher.BookIds.Contains(book.Id)) publisher.BookIds.Add(book.Id);
+            }
+            else
+            {
+                publisher.BookIds.Remove(book.Id);
+            }
+
+            publisher.AuthorIds = _books.GetAllBooks()
+                .Where(b => b.PublisherId == publisher.Id)
+                .SelectMany(b => b.AuthorIds)
+                .Append(publisher.HeadAuthorId)
+                .Distinct()
+                .ToList();
+
+            _publishers.UpdatePublisher(publisher);
+        }
     }
 
     public void Save()
