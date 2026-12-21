@@ -9,7 +9,11 @@ public class Storage<T> where T : ISerializable, new()
 
     public Storage(string fileName)
     {
-        _fileName = $"..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}Data{Path.DirectorySeparatorChar}{fileName}";
+        // Putanja kreće iz bin foldera projekta koji je pokrenut (SajamKnjiga ili GUI),
+        // pa se vraća do foldera solution-a i odatle ide u SajamKnjiga/Data.
+        // Po uzoru na Storage klasu sa vežbi 8 (ValidationExample).
+        char separator = Path.DirectorySeparatorChar;
+        _fileName = $"..{separator}..{separator}..{separator}..{separator}SajamKnjiga{separator}Data{separator}{fileName}";
     }
 
     public List<T> Load()
