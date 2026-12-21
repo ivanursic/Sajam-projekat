@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,9 +9,13 @@ public class AuthorsDAO
     private readonly Storage<Author> _storage = new("authors.txt");
     private readonly List<Author> _authors;
 
+    // Observer po uzoru na VehiclesDAO sa vežbi 8 (ValidationExample)
+    public Subject AuthorSubject { get; }
+
     public AuthorsDAO()
     {
         _authors = _storage.Load();
+        AuthorSubject = new Subject();
     }
 
     private int GenerateId()
@@ -23,6 +28,7 @@ public class AuthorsDAO
         author.Id = GenerateId();
         _authors.Add(author);
         _storage.Save(_authors);
+        AuthorSubject.NotifyObservers();
     }
 
     public void UpdateAuthor(Author author)
@@ -42,6 +48,7 @@ public class AuthorsDAO
         oldAuthor.BookIds = author.BookIds;
 
         _storage.Save(_authors);
+        AuthorSubject.NotifyObservers();
     }
 
     public void RemoveAuthor(int id)
@@ -52,9 +59,15 @@ public class AuthorsDAO
 
         _authors.Remove(author);
         _storage.Save(_authors);
+        AuthorSubject.NotifyObservers();
     }
 
-    private Author? GetAuthorById(int id)
+    public void Save()
+    {
+        _storage.Save(_authors);
+    }
+
+    public Author? GetAuthorById(int id)
     {
         return _authors.FirstOrDefault(a => a.Id == id);
     }

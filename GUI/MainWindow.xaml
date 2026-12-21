@@ -134,6 +134,20 @@
                 </DataGrid>
             </TabItem>
             <TabItem Header="Autori">
+                <!-- #prikaz_autora -->
+                <DataGrid x:Name="AuthorsDataGrid"
+                          AutoGenerateColumns="False"
+                          ItemsSource="{Binding Authors, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedAuthor, UpdateSourceTrigger=PropertyChanged}"
+                          SelectionMode="Single" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Ime" Width="*" Binding="{Binding FirstName}"/>
+                        <DataGridTextColumn Header="Prezime" Width="*" Binding="{Binding LastName}"/>
+                        <DataGridTextColumn Header="Broj lične karte" Width="*" Binding="{Binding IdentityCardNumber}"/>
+                        <DataGridTextColumn Header="Datum rođenja" Width="*" Binding="{Binding DateOfBirth, StringFormat=dd.MM.yyyy.}"/>
+                        <DataGridTextColumn Header="E-mejl adresa" Width="2*" Binding="{Binding Email}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
             <TabItem Header="Knjige">
                 <!-- #prikaz_knjiga -->

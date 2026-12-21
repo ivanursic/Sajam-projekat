@@ -22,10 +22,14 @@ namespace GUI
         public ObservableCollection<VisitorDTO> Visitors { get; set; }
         public VisitorDTO? SelectedVisitor { get; set; }
 
+        public ObservableCollection<AuthorDTO> Authors { get; set; }
+        public AuthorDTO? SelectedAuthor { get; set; }
+
         public ObservableCollection<BookDTO> Books { get; set; }
         public BookDTO? SelectedBook { get; set; }
 
         private readonly VisitorsController visitorsController;
+        private readonly AuthorsController authorsController;
         private readonly BooksController booksController;
         private readonly PublishersController publishersController;
 
@@ -36,6 +40,7 @@ namespace GUI
             StartClock();
 
             Visitors = new ObservableCollection<VisitorDTO>();
+            Authors = new ObservableCollection<AuthorDTO>();
             Books = new ObservableCollection<BookDTO>();
 
             VisitorsDAO visitorsDAO = new VisitorsDAO();
@@ -46,10 +51,12 @@ namespace GUI
             PurchasesDAO purchasesDAO = new PurchasesDAO();
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
+            authorsController = new AuthorsController(authorsDAO);
             booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
             visitorsController.Subscribe(this);
+            authorsController.Subscribe(this);
             booksController.Subscribe(this);
 
             DataContext = this;
@@ -61,6 +68,9 @@ namespace GUI
             Visitors.Clear();
             foreach (Visitor visitor in visitorsController.GetAllVisitors())
                 Visitors.Add(new VisitorDTO(visitor, visitorsController.GetAddress(visitor)));
+
+            Authors.Clear();
+            foreach (Author author in authorsController.GetAllAuthors()) Authors.Add(new AuthorDTO(author));
 
             Books.Clear();
             foreach (Book book in booksController.GetAllBooks()) Books.Add(new BookDTO(book));
@@ -120,6 +130,7 @@ namespace GUI
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             visitorsController.Save();
+            authorsController.Save();
             booksController.Save();
             publishersController.Save();
             MessageBox.Show("Stanje aplikacije je sačuvano.", "Save", MessageBoxButton.OK, MessageBoxImage.Information);
