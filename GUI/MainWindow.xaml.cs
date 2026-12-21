@@ -52,7 +52,7 @@ namespace GUI
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
             authorsController = new AuthorsController(authorsDAO, addressesDAO, publishersDAO, booksDAO);
-            booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
+            booksController = new BooksController(booksDAO, authorsDAO, publishersDAO, visitorsDAO, purchasesDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
             visitorsController.Subscribe(this);
@@ -183,8 +183,8 @@ namespace GUI
                 DeleteVisitor();
             else if (Tab.SelectedIndex == 1)
                 DeleteAuthor();
-            else
-                ShowNotImplemented();
+            else if (Tab.SelectedIndex == 2)
+                DeleteBook();
         }
 
         private void About_Click(object sender, RoutedEventArgs e)
@@ -325,6 +325,28 @@ namespace GUI
             }
 
             authorsController.Delete(SelectedAuthor.Id);
+        }
+
+        // #brisanje_knjige
+        // Dijalog za potvrdu po uzoru na vežbe 8 (Dijalozi)
+        private void DeleteBook()
+        {
+            if (SelectedBook == null)
+            {
+                MessageBox.Show("Izaberite knjigu koju želite da obrišete.", "Brisanje knjige", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show("Da li ste sigurni da želite da obrišete knjigu?", "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes) return;
+
+            if (booksController.IsInUse(SelectedBook.Id))
+            {
+                MessageBox.Show("Knjiga ne može da se obriše jer ju je neki posetilac kupio ili je ima na listi želja.", "Brisanje knjige", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            booksController.Delete(SelectedBook.Id);
         }
 
         // #toolbar

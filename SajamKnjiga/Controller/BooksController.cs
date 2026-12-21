@@ -10,12 +10,16 @@ public class BooksController
     private readonly BooksDAO _books;
     private readonly AuthorsDAO _authors;
     private readonly PublishersDAO _publishers;
+    private readonly VisitorsDAO _visitors;
+    private readonly PurchasesDAO _purchases;
 
-    public BooksController(BooksDAO books, AuthorsDAO authors, PublishersDAO publishers)
+    public BooksController(BooksDAO books, AuthorsDAO authors, PublishersDAO publishers, VisitorsDAO visitors, PurchasesDAO purchases)
     {
         _books = books;
         _authors = authors;
         _publishers = publishers;
+        _visitors = visitors;
+        _purchases = purchases;
     }
 
     public List<Book> GetAllBooks()
@@ -55,6 +59,26 @@ public class BooksController
         book.WishlistedByVisitorIds = oldBook.WishlistedByVisitorIds;
 
         _books.UpdateBook(book);
+        SynchronizeBookReferences(book);
+    }
+
+    // Knjiga se ne sme obrisati ako ju je neko kupio ili je ima na listi želja
+    // (isto pravilo kao u BookConsoleView)
+    public bool IsInUse(int bookId)
+    {
+        return _purchases.GetAllPurchases().Any(p => p.BookId == bookId) ||
+               _visitors.GetAllVisitors().Any(v => v.WishlistBookIds.Contains(bookId));
+    }
+
+    public void Delete(int bookId)
+    {
+        Book? book = _books.GetBookById(bookId);
+        if (book == null) return;
+
+        // Bez autora i izdavača (-1), pa se knjiga sklanja iz svih njihovih lista
+        _books.RemoveBook(bookId);
+        book.AuthorIds = new List<int>();
+        book.PublisherId = -1;
         SynchronizeBookReferences(book);
     }
 
