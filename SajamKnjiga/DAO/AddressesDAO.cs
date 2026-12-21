@@ -25,6 +25,21 @@ public class AddressesDAO
         _storage.Save(_addresses);
     }
 
+    // Ako ista adresa već postoji koristi se ona, a ako ne postoji dodaje se nova
+    public Address GetOrAddAddress(Address address)
+    {
+        Address? existingAddress = _addresses.Find(a =>
+            a.Street == address.Street &&
+            a.Number == address.Number &&
+            a.City == address.City &&
+            a.Country == address.Country);
+
+        if (existingAddress != null) return existingAddress;
+
+        AddAddress(address);
+        return address;
+    }
+
     public void UpdateAddress(Address address)
     {
         Address? oldAddress = GetAddressById(address.Id);

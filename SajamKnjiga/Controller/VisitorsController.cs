@@ -26,6 +26,12 @@ public class VisitorsController
         return _addresses.GetAddressById(visitor.AddressId);
     }
 
+    public void Add(Visitor visitor, Address address)
+    {
+        visitor.AddressId = _addresses.GetOrAddAddress(address).Id;
+        _visitors.AddVisitor(visitor);
+    }
+
     public void Save()
     {
         _visitors.Save();

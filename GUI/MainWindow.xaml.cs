@@ -107,7 +107,11 @@ namespace GUI
         // Metode menija i prečice u Window_KeyDown su po uzoru na vežbe 8 (LocalizationExample)
         private void New_Click(object sender, RoutedEventArgs e)
         {
-            ShowNotImplemented();
+            // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
+            if (Tab.SelectedIndex == 0)
+                OpenAddVisitor();
+            else
+                ShowNotImplemented();
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
@@ -170,6 +174,14 @@ namespace GUI
                 "Student Fakulteta tehničkih nauka.";
 
             MessageBox.Show(text, "About", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // #dodavanje_posetioca
+        private void OpenAddVisitor()
+        {
+            AddVisitor addVisitor = new AddVisitor(visitorsController);
+            addVisitor.Owner = this;
+            addVisitor.ShowDialog();
         }
 
         // Privremena poruka za stavke koje se dodaju u narednim koracima

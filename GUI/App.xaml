@@ -4,6 +4,13 @@
              xmlns:local="clr-namespace:GUI"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-
+        <!-- Prikaz greške ispod polja, preuzeto sa vežbi 8 (ValidationExample).
+             Nalazi se ovde da bi ga koristile sve forme. -->
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="textBox"/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" FontSize="11"/>
+            </StackPanel>
+        </ControlTemplate>
     </Application.Resources>
 </Application>
