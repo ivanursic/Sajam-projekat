@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,9 +9,13 @@ public class BooksDAO
     private readonly Storage<Book> _storage = new("books.txt");
     private readonly List<Book> _books;
 
+    // Observer po uzoru na VehiclesDAO sa vežbi 8 (ValidationExample)
+    public Subject BookSubject { get; }
+
     public BooksDAO()
     {
         _books = _storage.Load();
+        BookSubject = new Subject();
     }
 
     private int GenerateId()
@@ -23,6 +28,7 @@ public class BooksDAO
         book.Id = GenerateId();
         _books.Add(book);
         _storage.Save(_books);
+        BookSubject.NotifyObservers();
     }
 
     public void UpdateBook(Book book)
@@ -43,6 +49,7 @@ public class BooksDAO
         oldBook.WishlistedByVisitorIds = book.WishlistedByVisitorIds;
 
         _storage.Save(_books);
+        BookSubject.NotifyObservers();
     }
 
     public void RemoveBook(int id)
@@ -53,6 +60,7 @@ public class BooksDAO
 
         _books.Remove(book);
         _storage.Save(_books);
+        BookSubject.NotifyObservers();
     }
 
     private Book? GetBookById(int id)

@@ -1,0 +1,4 @@
+0|Marko|Marković|2002-12-12T00:00:00.0000000|0|065543241|marko@example.com|CK-1-2023|3|Regular|4|0|1
+1|Luka|Lučić|2001-05-08T00:00:00.0000000|1|064111222|luka@example.com|CK-2-2023|2|VIP|0||2
+2|Ana|Savić|2003-02-17T00:00:00.0000000|2|063222333|ana@example.com|CK-3-2023|1|VIP|0||
+3|Kristina|Krunić|1999-10-30T00:00:00.0000000|3|062333444|kristina@example.com|CK-4-2023|4|Regular|0||

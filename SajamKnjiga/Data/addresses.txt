@@ -1,0 +1,7 @@
+0|Gogoljeva|5|Novi Sad|Srbija
+1|Braće Ribnikar|12|Novi Sad|Srbija
+2|Daničićeva|9|Novi Sad|Srbija
+3|Crvenog krsta|19|Kragujevac|Srbija
+4|Radnička|8|Novi Sad|Srbija
+5|Glavna|21|Subotica|Srbija
+6|Cara Dušana|44|Niš|Srbija
