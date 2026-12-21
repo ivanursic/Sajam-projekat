@@ -10,12 +10,14 @@ public class AuthorsController
     private readonly AuthorsDAO _authors;
     private readonly AddressesDAO _addresses;
     private readonly PublishersDAO _publishers;
+    private readonly BooksDAO _books;
 
-    public AuthorsController(AuthorsDAO authors, AddressesDAO addresses, PublishersDAO publishers)
+    public AuthorsController(AuthorsDAO authors, AddressesDAO addresses, PublishersDAO publishers, BooksDAO books)
     {
         _authors = authors;
         _addresses = addresses;
         _publishers = publishers;
+        _books = books;
     }
 
     public List<Author> GetAllAuthors()
@@ -54,6 +56,21 @@ public class AuthorsController
 
         author.AddressId = _addresses.GetOrAddAddress(address).Id;
         _authors.UpdateAuthor(author);
+    }
+
+    // Autor se ne sme obrisati ako ga neka knjiga ili izdavač i dalje koristi
+    // (isto pravilo kao u AuthorConsoleView)
+    public bool IsInUse(int authorId)
+    {
+        return _books.GetAllBooks().Any(b => b.AuthorIds.Contains(authorId)) ||
+               _publishers.GetAllPublishers().Any(p =>
+                   p.HeadAuthorId == authorId ||
+                   p.AuthorIds.Contains(authorId));
+    }
+
+    public void Delete(int authorId)
+    {
+        _authors.RemoveAuthor(authorId);
     }
 
     public void Save()

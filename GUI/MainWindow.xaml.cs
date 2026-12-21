@@ -51,7 +51,7 @@ namespace GUI
             PurchasesDAO purchasesDAO = new PurchasesDAO();
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
-            authorsController = new AuthorsController(authorsDAO, addressesDAO, publishersDAO);
+            authorsController = new AuthorsController(authorsDAO, addressesDAO, publishersDAO, booksDAO);
             booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
@@ -181,6 +181,8 @@ namespace GUI
             // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
             if (Tab.SelectedIndex == 0)
                 DeleteVisitor();
+            else if (Tab.SelectedIndex == 1)
+                DeleteAuthor();
             else
                 ShowNotImplemented();
         }
@@ -301,6 +303,28 @@ namespace GUI
             EditBook editBook = new EditBook(booksController, book);
             editBook.Owner = this;
             editBook.ShowDialog();
+        }
+
+        // #brisanje_autora
+        // Dijalog za potvrdu po uzoru na vežbe 8 (Dijalozi)
+        private void DeleteAuthor()
+        {
+            if (SelectedAuthor == null)
+            {
+                MessageBox.Show("Izaberite autora kog želite da obrišete.", "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult result = MessageBox.Show("Da li ste sigurni da želite da obrišete autora?", "Brisanje autora", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (result != MessageBoxResult.Yes) return;
+
+            if (authorsController.IsInUse(SelectedAuthor.Id))
+            {
+                MessageBox.Show("Autor ne može da se obriše jer ga koristi neka knjiga ili izdavač.", "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            authorsController.Delete(SelectedAuthor.Id);
         }
 
         // #toolbar
