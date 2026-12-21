@@ -1,40 +1,47 @@
 # SajamKnjiga
 
-Informacioni sistem uprave sajma knjiga. Aplikacija služi za vođenje evidencije o posetiocima, autorima, knjigama i izdavačima.
+Raspodela rada
 
-## Pokretanje
+## Domaći 1
 
-1. Otvoriti `SajamKnjiga.sln` u Visual Studiju.
-2. Desni klik na projekat `GUI`, pa **Set as Startup Project**.
-3. Pokrenuti sa F5.
+Student 1 - Ivan Ursic RA151/2023
 
-Projekat `SajamKnjiga` sadrži model, rad sa datotekama i konzolnu aplikaciju, a projekat `GUI` grafički interfejs (WPF).
+Implementacija entiteta Posetilac (Visitor).
 
-## Raspodela rada
+Implementacija entiteta Kupovina (Purchase).
 
-### Domaći zadatak 1
+Implementacija entiteta Izdavač (Publisher).
 
-**Student 1 - Ivan Ursic RA151/2023**
+Dodavanje, izmena, brisanje i prikaz navedenih entiteta.
 
-- Implementacija entiteta Posetilac (Visitor), Kupovina (Purchase) i Izdavač (Publisher)
-- Dodavanje, izmena, brisanje i prikaz navedenih entiteta
-- Validacija podataka i povezivanje sa ostalim entitetima
+Validacija podataka i povezivanje sa ostalim entitetima.
 
-**Student 2 - Srdjan Kocis RA153/2023**
+Student 2 - Srdjan Kocis RA153/2023
 
-- Implementacija entiteta Autor (Author), Knjiga (Book) i Adresa (Address)
-- Dodavanje, izmena, brisanje i prikaz navedenih entiteta
-- Validacija podataka i povezivanje sa ostalim entitetima
+Implementacija entiteta Autor (Author).
 
-### Domaći zadatak 2
+Implementacija entiteta Knjiga (Book).
 
-| Student 1 - Ivan Ursic RA151/2023 | Student 2 - Srdjan Kocis RA153/2023 |
-|---|---|
-| `#menu_bar` | `#glavni_prozor` |
-| `#status_bar` | `#toolbar` |
-| `#prikaz_posetilaca` | `#prikaz_autora` |
-| `#dodavanje_posetioca` | `#dodavanje_autora` |
-| `#izmena_posetioca` | `#izmena_autora` |
-| `#brisanje_posetioca` | `#brisanje_autora` |
-| `#dodavanje_knjige` | `#prikaz_knjiga` |
-| `#izmena_knjige` | `#brisanje_knjige` |
+Implementacija entiteta Adresa (Address).
+
+Dodavanje, izmena, brisanje i prikaz navedenih entiteta.
+
+Validacija podataka i povezivanje sa ostalim entitetima.
+
+## Domaći 2
+
+Student 1 - Ivan Ursic RA151/2023
+
+Meni i statusna traka.
+
+Prikaz, dodavanje, izmena i brisanje posetioca.
+
+Dodavanje i izmena knjige.
+
+Student 2 - Srdjan Kocis RA153/2023
+
+Glavni prozor i toolbar.
+
+Prikaz, dodavanje, izmena i brisanje autora.
+
+Prikaz i brisanje knjige.
