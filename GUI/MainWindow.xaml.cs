@@ -153,7 +153,11 @@ namespace GUI
 
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
-            ShowNotImplemented();
+            // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
+            if (Tab.SelectedIndex == 0)
+                OpenEditVisitor();
+            else
+                ShowNotImplemented();
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
@@ -182,6 +186,23 @@ namespace GUI
             AddVisitor addVisitor = new AddVisitor(visitorsController);
             addVisitor.Owner = this;
             addVisitor.ShowDialog();
+        }
+
+        // #izmena_posetioca
+        private void OpenEditVisitor()
+        {
+            if (SelectedVisitor == null)
+            {
+                MessageBox.Show("Izaberite posetioca kog želite da izmenite.", "Izmena posetioca", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Visitor? visitor = visitorsController.GetVisitorById(SelectedVisitor.Id);
+            if (visitor == null) return;
+
+            EditVisitor editVisitor = new EditVisitor(visitorsController, visitor);
+            editVisitor.Owner = this;
+            editVisitor.ShowDialog();
         }
 
         // Privremena poruka za stavke koje se dodaju u narednim koracima

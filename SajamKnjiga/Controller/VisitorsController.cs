@@ -21,6 +21,11 @@ public class VisitorsController
         return _visitors.GetAllVisitors();
     }
 
+    public Visitor? GetVisitorById(int id)
+    {
+        return _visitors.GetVisitorById(id);
+    }
+
     public Address? GetAddress(Visitor visitor)
     {
         return _addresses.GetAddressById(visitor.AddressId);
@@ -30,6 +35,20 @@ public class VisitorsController
     {
         visitor.AddressId = _addresses.GetOrAddAddress(address).Id;
         _visitors.AddVisitor(visitor);
+    }
+
+    public void Update(Visitor visitor, Address address)
+    {
+        Visitor? oldVisitor = _visitors.GetVisitorById(visitor.Id);
+        if (oldVisitor == null) return;
+
+        // Ovi podaci se ne menjaju u formi, pa se prenose iz starog posetioca
+        visitor.AverageReviewRating = oldVisitor.AverageReviewRating;
+        visitor.PurchaseIds = oldVisitor.PurchaseIds;
+        visitor.WishlistBookIds = oldVisitor.WishlistBookIds;
+
+        visitor.AddressId = _addresses.GetOrAddAddress(address).Id;
+        _visitors.UpdateVisitor(visitor);
     }
 
     public void Save()
