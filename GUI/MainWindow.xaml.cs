@@ -195,9 +195,9 @@ namespace GUI
                 "i služi za vođenje evidencije o posetiocima, autorima, knjigama i izdavačima.\n\n" +
                 "Autori aplikacije:\n\n" +
                 "Ivan Ursic, RA151/2023\n" +
-                "Student Fakulteta tehničkih nauka.\n\n" +
+                "Ima 22 godine i dolazi iz Petrovaradina. Student je Fakulteta tehničkih nauka u Novom Sadu.\n\n" +
                 "Srdjan Kocis, RA153/2023\n" +
-                "Student Fakulteta tehničkih nauka.";
+                "Ima 22 godine i dolazi iz Kikinde. Student je Fakulteta tehničkih nauka u Novom Sadu.";
 
             MessageBox.Show(text, "About", MessageBoxButton.OK, MessageBoxImage.Information);
         }
