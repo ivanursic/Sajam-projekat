@@ -51,7 +51,7 @@ namespace GUI
             PurchasesDAO purchasesDAO = new PurchasesDAO();
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
-            authorsController = new AuthorsController(authorsDAO, addressesDAO);
+            authorsController = new AuthorsController(authorsDAO, addressesDAO, publishersDAO);
             booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
@@ -170,10 +170,10 @@ namespace GUI
             // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
             if (Tab.SelectedIndex == 0)
                 OpenEditVisitor();
+            else if (Tab.SelectedIndex == 1)
+                OpenEditAuthor();
             else if (Tab.SelectedIndex == 2)
                 OpenEditBook();
-            else
-                ShowNotImplemented();
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
@@ -267,6 +267,23 @@ namespace GUI
             AddBook addBook = new AddBook(booksController);
             addBook.Owner = this;
             addBook.ShowDialog();
+        }
+
+        // #izmena_autora
+        private void OpenEditAuthor()
+        {
+            if (SelectedAuthor == null)
+            {
+                MessageBox.Show("Izaberite autora kog želite da izmenite.", "Izmena autora", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            Author? author = authorsController.GetAuthorById(SelectedAuthor.Id);
+            if (author == null) return;
+
+            EditAuthor editAuthor = new EditAuthor(authorsController, author);
+            editAuthor.Owner = this;
+            editAuthor.ShowDialog();
         }
 
         // #izmena_knjige

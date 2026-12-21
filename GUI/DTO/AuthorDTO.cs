@@ -320,6 +320,18 @@ namespace GUI.DTO
             yearsOfExperience = author.YearsOfExperience.ToString();
         }
 
+        // Za formu za izmenu, gde je potrebna i adresa
+        public AuthorDTO(Author author, Address? authorAddress) : this(author)
+        {
+            if (authorAddress != null)
+            {
+                street = authorAddress.Street;
+                number = authorAddress.Number;
+                city = authorAddress.City;
+                country = authorAddress.Country;
+            }
+        }
+
         // Poziva se samo kad je IsValid tačno
         public Author ToAuthor()
         {
