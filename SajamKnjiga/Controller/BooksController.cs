@@ -19,6 +19,11 @@ public class BooksController
         return _books.GetAllBooks();
     }
 
+    public void Save()
+    {
+        _books.Save();
+    }
+
     public void Subscribe(IObserver observer)
     {
         _books.BookSubject.Subscribe(observer);

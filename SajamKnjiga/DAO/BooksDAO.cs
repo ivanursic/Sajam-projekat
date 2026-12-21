@@ -63,6 +63,11 @@ public class BooksDAO
         BookSubject.NotifyObservers();
     }
 
+    public void Save()
+    {
+        _storage.Save(_books);
+    }
+
     private Book? GetBookById(int id)
     {
         return _books.FirstOrDefault(b => b.Id == id);

@@ -7,11 +7,81 @@
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
         Title="Sajam knjiga" Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <!-- Ikonice su znakovi iz fonta Segoe MDL2 Assets koji dolazi uz Windows.
+             Referenca: https://learn.microsoft.com/en-us/windows/apps/design/style/segoe-ui-symbol-font -->
+        <Style x:Key="MenuIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+    </Window.Resources>
     <DockPanel>
 
         <!-- #menu_bar -->
         <Menu DockPanel.Dock="Top" MinHeight="22">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" Click="New_Click" InputGestureText="Ctrl + N">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE710;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" Click="Save_Click" InputGestureText="Ctrl + S">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE74E;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE8E5;"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posetioci" Click="OpenVisitors_Click" InputGestureText="Ctrl + 1">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE716;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Knjige" Click="OpenBooks_Click" InputGestureText="Ctrl + 2">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE8F1;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Autori" Click="OpenAuthors_Click" InputGestureText="Ctrl + 3">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE77B;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="Izdavači" Click="OpenPublishers_Click" InputGestureText="Ctrl + 4">
+                        <MenuItem.Icon>
+                            <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE719;"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <MenuItem Header="_Close" Click="Close_Click" InputGestureText="Ctrl + Q">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE8BB;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit" Click="Edit_Click" InputGestureText="Ctrl + E">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Delete" Click="Delete_Click" InputGestureText="Ctrl + D">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Click="About_Click" InputGestureText="Ctrl + H">
+                    <MenuItem.Icon>
+                        <TextBlock Style="{StaticResource MenuIcon}" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
         <!-- #toolbar -->

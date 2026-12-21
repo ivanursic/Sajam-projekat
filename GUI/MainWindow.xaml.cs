@@ -1,5 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Input;
 using GUI.DTO;
 using SajamKnjiga.Controller;
 using SajamKnjiga.DAO;
@@ -46,6 +47,99 @@ namespace GUI
         {
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
+        }
+
+        // #menu_bar
+        // Metode menija i prečice u Window_KeyDown su po uzoru na vežbe 8 (LocalizationExample)
+        private void New_Click(object sender, RoutedEventArgs e)
+        {
+            ShowNotImplemented();
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            booksController.Save();
+            MessageBox.Show("Stanje aplikacije je sačuvano.", "Save", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void OpenVisitors_Click(object sender, RoutedEventArgs e)
+        {
+            Tab.SelectedIndex = 0;
+        }
+
+        private void OpenAuthors_Click(object sender, RoutedEventArgs e)
+        {
+            Tab.SelectedIndex = 1;
+        }
+
+        private void OpenBooks_Click(object sender, RoutedEventArgs e)
+        {
+            Tab.SelectedIndex = 2;
+        }
+
+        private void OpenPublishers_Click(object sender, RoutedEventArgs e)
+        {
+            ShowNotImplemented();
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            ShowNotImplemented();
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            ShowNotImplemented();
+        }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            string text =
+                "Sajam knjiga, verzija 1.0\n\n" +
+                "Informacioni sistem uprave sajma knjiga. Aplikacija je namenjena referentu sajma " +
+                "i služi za vođenje evidencije o posetiocima, autorima, knjigama i izdavačima.\n\n" +
+                "Autori aplikacije:\n\n" +
+                "Ivan Ursic, RA151/2023\n" +
+                "Student Fakulteta tehničkih nauka.\n\n" +
+                "Srdjan Kocis, RA153/2023\n" +
+                "Student Fakulteta tehničkih nauka.";
+
+            MessageBox.Show(text, "About", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        // Privremena poruka za stavke koje se dodaju u narednim koracima
+        private void ShowNotImplemented()
+        {
+            MessageBox.Show("Ova funkcionalnost još nije dodata.", "Sajam knjiga", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.N))
+                New_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.S))
+                Save_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D1))
+                OpenVisitors_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D2))
+                OpenBooks_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D3))
+                OpenAuthors_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D4))
+                OpenPublishers_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.Q))
+                Close_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.E))
+                Edit_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D))
+                Delete_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.H))
+                About_Click(sender, e);
         }
     }
 }
