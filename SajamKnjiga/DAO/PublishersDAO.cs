@@ -1,4 +1,5 @@
-using SajamKnjiga.Model;
+﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,10 +9,14 @@ public class PublishersDAO
     private readonly List<Publisher> _publishers;
     private readonly Storage<Publisher> _storage;
 
+    // Observer po uzoru na VehiclesDAO sa vežbi 8 (ValidationExample)
+    public Subject PublisherSubject { get; }
+
     public PublishersDAO()
     {
         _storage = new Storage<Publisher>("publishers.txt");
         _publishers = _storage.Load();
+        PublisherSubject = new Subject();
     }
 
     private int GenerateId()
@@ -24,6 +29,7 @@ public class PublishersDAO
         publisher.Id = GenerateId();
         _publishers.Add(publisher);
         _storage.Save(_publishers);
+        PublisherSubject.NotifyObservers();
         return publisher;
     }
 
@@ -39,6 +45,7 @@ public class PublishersDAO
         oldPublisher.BookIds = new List<int>(publisher.BookIds);
 
         _storage.Save(_publishers);
+        PublisherSubject.NotifyObservers();
         return oldPublisher;
     }
 
@@ -49,7 +56,13 @@ public class PublishersDAO
 
         _publishers.Remove(publisher);
         _storage.Save(_publishers);
+        PublisherSubject.NotifyObservers();
         return publisher;
+    }
+
+    public void Save()
+    {
+        _storage.Save(_publishers);
     }
 
     private Publisher? GetPublisherById(int id)

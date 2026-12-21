@@ -1,0 +1,22 @@
+﻿<!-- Tabela po uzoru na MainWindow sa vežbi 8 (ValidationExample) -->
+<Window x:Class="GUI.View.PublishersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="Izdavači" Height="350" Width="550"
+        WindowStartupLocation="CenterOwner">
+    <DataGrid x:Name="PublishersDataGrid" Margin="10"
+              AutoGenerateColumns="False"
+              ItemsSource="{Binding Publishers, UpdateSourceTrigger=PropertyChanged}"
+              SelectedItem="{Binding SelectedPublisher, UpdateSourceTrigger=PropertyChanged}"
+              SelectionMode="Single" IsReadOnly="True">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Šifra" Width="*" Binding="{Binding Code}"/>
+            <DataGridTextColumn Header="Naziv" Width="2*" Binding="{Binding Name}"/>
+            <DataGridTextColumn Header="Šef izdavača" Width="2*" Binding="{Binding HeadAuthor}"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</Window>

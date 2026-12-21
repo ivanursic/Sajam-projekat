@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Input;
 using GUI.DTO;
+using GUI.View;
 using SajamKnjiga.Controller;
 using SajamKnjiga.DAO;
 using SajamKnjiga.Model;
@@ -19,6 +20,7 @@ namespace GUI
         public BookDTO? SelectedBook { get; set; }
 
         private readonly BooksController booksController;
+        private readonly PublishersController publishersController;
 
         public MainWindow()
         {
@@ -28,7 +30,11 @@ namespace GUI
             Books = new ObservableCollection<BookDTO>();
 
             BooksDAO booksDAO = new BooksDAO();
+            AuthorsDAO authorsDAO = new AuthorsDAO();
+            PublishersDAO publishersDAO = new PublishersDAO();
+
             booksController = new BooksController(booksDAO);
+            publishersController = new PublishersController(publishersDAO, authorsDAO);
             booksController.Subscribe(this);
 
             DataContext = this;
@@ -59,6 +65,7 @@ namespace GUI
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             booksController.Save();
+            publishersController.Save();
             MessageBox.Show("Stanje aplikacije je sačuvano.", "Save", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -77,9 +84,13 @@ namespace GUI
             Tab.SelectedIndex = 2;
         }
 
+        // Modalan prozor, centriran u odnosu na glavni.
+        // Referenca: https://learn.microsoft.com/en-us/dotnet/api/system.windows.window.showdialog
         private void OpenPublishers_Click(object sender, RoutedEventArgs e)
         {
-            ShowNotImplemented();
+            PublishersWindow publishersWindow = new PublishersWindow(publishersController);
+            publishersWindow.Owner = this;
+            publishersWindow.ShowDialog();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
