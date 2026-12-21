@@ -8,10 +8,12 @@ namespace SajamKnjiga.Controller;
 public class AuthorsController
 {
     private readonly AuthorsDAO _authors;
+    private readonly AddressesDAO _addresses;
 
-    public AuthorsController(AuthorsDAO authors)
+    public AuthorsController(AuthorsDAO authors, AddressesDAO addresses)
     {
         _authors = authors;
+        _addresses = addresses;
     }
 
     public List<Author> GetAllAuthors()
@@ -19,9 +21,16 @@ public class AuthorsController
         return _authors.GetAllAuthors();
     }
 
+    public void Add(Author author, Address address)
+    {
+        author.AddressId = _addresses.GetOrAddAddress(address).Id;
+        _authors.AddAuthor(author);
+    }
+
     public void Save()
     {
         _authors.Save();
+        _addresses.Save();
     }
 
     public void Subscribe(IObserver observer)

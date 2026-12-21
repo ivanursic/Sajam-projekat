@@ -51,7 +51,7 @@ namespace GUI
             PurchasesDAO purchasesDAO = new PurchasesDAO();
 
             visitorsController = new VisitorsController(visitorsDAO, addressesDAO, booksDAO, purchasesDAO);
-            authorsController = new AuthorsController(authorsDAO);
+            authorsController = new AuthorsController(authorsDAO, addressesDAO);
             booksController = new BooksController(booksDAO, authorsDAO, publishersDAO);
             publishersController = new PublishersController(publishersDAO, authorsDAO);
 
@@ -121,10 +121,10 @@ namespace GUI
             // Tabovi: 0 - Posetioci, 1 - Autori, 2 - Knjige
             if (Tab.SelectedIndex == 0)
                 OpenAddVisitor();
+            else if (Tab.SelectedIndex == 1)
+                OpenAddAuthor();
             else if (Tab.SelectedIndex == 2)
                 OpenAddBook();
-            else
-                ShowNotImplemented();
         }
 
         private void Save_Click(object sender, RoutedEventArgs e)
@@ -245,6 +245,14 @@ namespace GUI
             }
 
             visitorsController.Delete(SelectedVisitor.Id);
+        }
+
+        // #dodavanje_autora
+        private void OpenAddAuthor()
+        {
+            AddAuthor addAuthor = new AddAuthor(authorsController);
+            addAuthor.Owner = this;
+            addAuthor.ShowDialog();
         }
 
         // #dodavanje_knjige
